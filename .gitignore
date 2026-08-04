@@ -1,0 +1,9 @@
+wifi.env
+cloudinit/wifi.env
+images/*.img
+images/*.img.xz
+images/*.zip
+.flash-work/
+dist/
+*.dmg
+.DS_Store

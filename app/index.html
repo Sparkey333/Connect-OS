@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConnectOS — Pi 5 · Pironman · Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Local Mac control</p>
+        <h1>ConnectOS</h1>
+      </div>
+    </div>
+    <p class="lede">Flash an automated Raspberry Pi OS (Trixie) image for Pi&nbsp;5 in a Pironman&nbsp;5, with Connect-ready boot on plug-in.</p>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Status">
+      <article>
+        <span class="k">Base</span>
+        <strong>Trixie · Debian 13</strong>
+      </article>
+      <article>
+        <span class="k">Target</span>
+        <strong>Pi 5 + Pironman 5</strong>
+      </article>
+      <article>
+        <span class="k">Remote</span>
+        <strong>Raspberry Pi Connect</strong>
+      </article>
+      <article>
+        <span class="k">Host</span>
+        <strong>This Mac only</strong>
+      </article>
+    </section>
+
+    <section class="board" id="steps">
+      <div class="section-head">
+        <h2>Boot sequence</h2>
+        <p>Check off as you go. Progress stays on this Mac.</p>
+      </div>
+      <ol class="steps" id="step-list"></ol>
+    </section>
+
+    <section class="links">
+      <div class="section-head">
+        <h2>Key sites</h2>
+        <p>Official docs and repos this flow depends on.</p>
+      </div>
+      <div class="link-grid" id="link-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Local flash (this Mac)</h2>
+        <p>After the microSD appears in Disk Utility, run from the project folder:</p>
+      </div>
+      <pre class="term"><code>cd ~/Downloads/__AI-Projectz/ConnectOS
+./scripts/flash-connectos.sh</code></pre>
+      <p class="hint">Defaults: user <code>ansom</code>, host <code>connectos</code>, Ethernet DHCP, SSH from <code>~/.ssh/id_ed25519.pub</code>, bootstrap password <code>connectos-boot</code>.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-copy="cd ~/Downloads/__AI-Projectz/ConnectOS &amp;&amp; ./scripts/flash-connectos.sh">Copy flash command</button>
+        <a class="btn" href="https://www.raspberrypi.com/software/" data-external>Open Raspberry Pi Imager</a>
+        <a class="btn" href="https://connect.raspberrypi.com/" data-external>Open Connect dashboard</a>
+      </div>
+    </section>
+
+    <section class="panel dim">
+      <div class="section-head">
+        <h2>After first boot</h2>
+      </div>
+      <pre class="term"><code>ssh ansom@connectos.local
+rpi-connect signin
+rpi-connect doctor</code></pre>
+      <p class="hint">Connect screen share needs 64-bit Desktop + Wayland (labwc) + desktop autologin — already set in cloud-init.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>ConnectOS · local helper for this Mac · not affiliated with Raspberry Pi Ltd or SunFounder</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

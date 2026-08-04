@@ -1,0 +1,57 @@
+#cloud-config
+hostname: connectos
+manage_etc_hosts: true
+timezone: America/Denver
+
+users:
+  - name: ansom
+    groups: users,adm,dialout,audio,netdev,video,plugdev,cdrom,games,input,gpio,spi,i2c,render,sudo
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "REPLACE_PASSWD_HASH"
+    ssh_authorized_keys:
+      - REPLACE_SSH_PUBKEY
+    sudo: ALL=(ALL) NOPASSWD:ALL
+
+enable_ssh: true
+ssh_pwauth: true
+
+rpi:
+  i2c: true
+  spi: true
+  serial: true
+
+package_update: true
+package_upgrade: true
+packages:
+  - git
+  - curl
+  - python3
+  - python3-pip
+  - i2c-tools
+  - rpi-connect
+
+runcmd:
+  - |
+    set -e
+    if command -v raspi-config >/dev/null 2>&1; then
+      raspi-config nonint do_boot_behaviour B4 || true
+    fi
+    if command -v rpi-connect >/dev/null 2>&1; then
+      sudo -u ansom rpi-connect on || rpi-connect on || true
+    fi
+    mkdir -p /etc/connectos
+    echo "provisioned=$(date -Is)" > /etc/connectos/firstboot.env
+  - |
+    if [ ! -f /etc/connectos/pironman.done ]; then
+      mkdir -p /opt/connectos
+      git clone --depth 1 https://github.com/sunfounder/pironman5.git /opt/connectos/pironman5 || true
+      if [ -f /opt/connectos/pironman5/install.py ]; then
+        printf '1\n' | python3 /opt/connectos/pironman5/install.py || true
+      elif [ -f /opt/connectos/pironman5/install.sh ]; then
+        printf '1\n' | bash /opt/connectos/pironman5/install.sh || true
+      fi
+      touch /etc/connectos/pironman.done || true
+    fi
+
+final_message: "ConnectOS ready. SSH as ansom@connectos.local then run: rpi-connect signin"
